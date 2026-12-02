@@ -16,14 +16,14 @@
 **Bizim botun yaptığı** (tamamen otomatik, insan müdahalesi kural gereği yasak):
 1. Açık soruyu okur.
 2. Haber ve web araştırması yapar (AskNews + Perplexity).
-3. Soruyu GPT'ye ve Claude'a ikişer kez sordurur.
-4. Dört cevabın ortancasını (medyanını) gönderir.
+3. Soruyu GPT'ye ve Claude'a birer kez sordurur. Ocakta ücretsiz krediler gelince ikişer kez sorulacak.
+4. Cevapların ortancasını (medyanını) gönderir.
 
 **Nerede çalışır?** Sorular rastgele saatlerde açılıp sadece 3 saat açık kalıyor. Bu yüzden bot, GitHub'ın ücretsiz sunucularında 20 dakikada bir çalışıyor. Bilgisayarınızın açık kalması gerekmiyor.
 
 **Para:** Sıralamada üstte olan botlar ödül havuzundan pay alır. Ödeme Türkiye'deki banka hesabınıza havaleyle yapılır (Ramp üzerinden, TL veya USD).
 
-**Masraf:** Yapay zekâ kullanımı ücretli (OpenRouter). İlk gerçek testte soru başına ~0,04$ çıktı (2 tahminle). Şu anki 4 tahminli ayarla soru başına ~0,08$ bekleniyor; yalnızca MiniBench için bu ayda ~8–10$ eder. Metaculus'un ücretsiz kredi başvuruları ocaktaki yeni sezondan önce yeniden açılacak.
+**Masraf:** Yapay zekâ kullanımı ücretli (OpenRouter). Şu anki 2 tahminli ayarla soru başına ~0,04$ tutuyor; yalnızca MiniBench için bu ayda ~4–5$ eder. Metaculus'un ücretsiz kredi başvuruları ocaktaki yeni sezondan önce yeniden açılacak.
 
 **Gerçekçi beklenti:** Yüzlerce bot yarışıyor. İlk aylarda ödül beklemeyin. Asıl amaç botu çalıştırmak ve zamanla iyileştirmek.
 
@@ -68,7 +68,7 @@
 |---|---|
 | Ana turnuvaya da katılmak | `.github/workflows/run_bot_on_tournament.yaml` dosyasındaki `--mode minibench` kısmını silin |
 | Daha güçlü (yaklaşık 4 kat pahalı) modeller | `.env` dosyasına `BOT_MODEL_PROFILI=guclu` ekleyin (GitHub'da çalışan botta değişiklik `main.py` üzerinden yapılır) |
-| Soru başına tahmin sayısı | `BOT_TAHMIN_SAYISI` (varsayılan 4; daha ucuz çalıştırmak için 2) |
+| Soru başına tahmin sayısı | `BOT_TAHMIN_SAYISI` (varsayılan 2; ocakta krediler gelince 4 önerilir) |
 | Anahtarı değiştirmek | `anahtarlari_gir.bat` dosyasını yeniden çalıştırın; yeni anahtarları GitHub'a da gönderir |
 
 ## Turnuva kuralları
@@ -85,8 +85,8 @@
 
 | Ayar | Soru başına | Toplam |
 |---|---|---|
-| Sadece MiniBench, 4 tahmin (şu anki ayar) | ~0,08$ | ayda ~8–10$ |
-| Sadece MiniBench, 2 tahmin | ~0,04$ | ayda ~5$ |
+| Sadece MiniBench, 2 tahmin (şu anki ayar) | ~0,04$ | ayda ~4–5$ |
+| Sadece MiniBench, 4 tahmin | ~0,07$ | ayda ~9$ |
 | MiniBench + ana turnuva, 4 tahmin | ~0,08$ | ayda ~15$ |
 | `guclu` profil, MiniBench + ana turnuva, 4 tahmin | ~0,30$ | ayda ~60$ |
 

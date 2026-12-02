@@ -74,9 +74,10 @@ MODEL_PROFILLERI: dict[str, tuple[str, str]] = {
 # Profil ve tahmin sayısı .env dosyasından da değiştirilebilir.
 MODEL_PROFILI = os.getenv("BOT_MODEL_PROFILI", "ekonomik").strip().lower()
 # Soru başına tahmin sayısı. Tahminler iki model arasında sırayla dağıtılır ve
-# sonuçların medyanı alınır (4 -> 2 GPT + 2 Claude). 2 Aralık 2026 ilk testinde gerçek
-# maliyet 2 tahminle soru başına ~0,04$ çıktı; 4 tahminle ~0,08$ bekleniyor.
-TAHMIN_SAYISI = int(os.getenv("BOT_TAHMIN_SAYISI", "4"))
+# sonuçların medyanı alınır (2 -> 1 GPT + 1 Claude; 4 -> 2 GPT + 2 Claude).
+# Gerçek maliyet (2 Aralık 2026): 2 tahminle soru başına ~0,04$, 4 tahminle ~0,07$.
+# Şimdilik 2: 5$'lık bakiye ocaktaki ücretsiz kredilere kadar yetsin. Kredi gelince 4 yapın.
+TAHMIN_SAYISI = int(os.getenv("BOT_TAHMIN_SAYISI", "2"))
 # Yanıtları yapılandırılmış biçime çeviren ve araştırmayı özetleyen ucuz model (0,1$ / 0,5$).
 YARDIMCI_MODEL = "openrouter/anthropic/claude-haiku-5.5"
 # Web araması yapan araştırma modeli (3$ / 15$ + arama başına yaklaşık 0,005$).

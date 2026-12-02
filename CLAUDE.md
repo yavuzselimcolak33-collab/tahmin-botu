@@ -23,7 +23,7 @@ Kaynak: github.com/Metaculus/metac-bot-template (Fall 2026 sürümü, 1 Aralık 
   - `gizli-gonder`, `kontrol`.
 - `.bat` dosyaları: `anahtarlari_gir.bat`, `github_kur.bat`, `test_et.bat`. Kullanıcı çift tıklayarak çalıştırır.
 - Git ve gh taşınabilir sürümler, `%LOCALAPPDATA%\Programs\MinGit\cmd` ve `%LOCALAPPDATA%\Programs\gh\bin` altında (1 Aralık 2026'da kuruldu, SHA-256 doğrulandı). `kurulum.py` bunları PATH'e kendisi ekler.
-- Başlangıç ayarı: tournament iş akışı `--mode minibench` ile çalışıyor. Ücretsiz kredi başvuruları güz sezonunda kapalı (2 Aralık 2026); ocak sezonundan önce açılınca ana turnuvayı da ekle. `TAHMIN_SAYISI` varsayılanı 4.
+- Başlangıç ayarı: tournament iş akışı `--mode minibench` ile çalışıyor. Ücretsiz kredi başvuruları güz sezonunda kapalı (2 Aralık 2026); ocak sezonundan önce açılınca ana turnuvayı da ekle. `TAHMIN_SAYISI` varsayılanı 2. Kullanıcı 2 Aralık 2026'da bunu onayladı: 5$'lık bakiye ocaktaki kredilere kadar yetsin diye. Kredi gelince 4'e çıkar.
 - 2 Aralık 2026 ilk gerçek test (`--dry-run`, 3 test sorusu, 2 tahmin): 3/3 başarılı, 0 hata, iki model de kullanıldı, Perplexity araştırması çalıştı. OpenRouter'daki gerçek harcama 0,11$ (soru başına ~0,04$). litellm'in tahmini 0,25$'dı, yani fazla tahmin ediyor.
 - OpenRouter model bilgisi (2 Aralık 2026):
   - Claude 5.x: akıl yürütme zorunlu, varsayılanı "high". Akıl yürütme token'ları kullanım bilgisinde 0 görünüyor; bu bir raporlama eksikliği.
@@ -34,7 +34,8 @@ Kaynak: github.com/Metaculus/metac-bot-template (Fall 2026 sürümü, 1 Aralık 
 - Depo: https://github.com/yavuzselimcolak33-collab/tahmin-botu (public, `main` dalı). `gh` girişi kullanıcının hesabıyla yapıldı (`workflow` izni var).
 - Secrets: `METACULUS_TOKEN`, `OPENROUTER_API_KEY`. AskNews henüz yok.
 - Test Bot çalışması: 3 soruya bot-testing-area'da tahmin gönderildi, 0 hata. 4 tahminle gerçek maliyet soru başına ~0,07$ (OpenRouter `usage` alanından ölçüldü; litellm tahmini bunun yaklaşık 2 katı).
-- OpenRouter: 10$ bakiye, anahtar limiti 15$. MiniBench'te ayda ~9$ harcanması bekleniyor; bakiye ocak başı civarında bitebilir.
+- OpenRouter: 5$ yüklendi (hesapta `total_credits` 5$ görünüyor). 2 Aralık'ta kalan 4,64$, anahtar limiti 15$. 2 tahminle MiniBench'te ayda ~4,5$ harcanması bekleniyor.
+- Zamanlanmış görev ilk kez 2 Aralık 15:59 UTC'de çalıştı (push'tan ~2,5 saat sonra; GitHub gecikmesi). İlk çalışmalarda açık soru yoktu.
 - Ocakta yapılacaklar:
   - Metaculus kredi başvurusu yeniden açılınca formdan başvur.
   - Bahar 2027 sezonu için `run_bot_on_tournament.yaml`'daki `--mode minibench` kısmını kaldır.
