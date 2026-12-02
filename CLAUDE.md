@@ -35,6 +35,7 @@ Kaynak: github.com/Metaculus/metac-bot-template (Fall 2026 sürümü, 1 Aralık 
 - Secrets: `METACULUS_TOKEN`, `OPENROUTER_API_KEY`. AskNews henüz yok.
 - Test Bot çalışması: 3 soruya bot-testing-area'da tahmin gönderildi, 0 hata. 4 tahminle gerçek maliyet soru başına ~0,07$ (OpenRouter `usage` alanından ölçüldü; litellm tahmini bunun yaklaşık 2 katı).
 - OpenRouter: 5$ yüklendi (hesapta `total_credits` 5$ görünüyor). 2 Aralık'ta kalan 4,64$, anahtar limiti 15$. 2 tahminle MiniBench'te ayda ~4,5$ harcanması bekleniyor.
+- 2 Aralık 2026: depo değişkeni `REVIEW_BOT_ENABLED=true` yapıldı. Haftalık isabet raporu her pazartesi 06:00 UTC'de çalışıyor (ücretsiz). AskNews başvurusu kullanıcıda.
 - Zamanlanmış görev ilk kez 2 Aralık 15:59 UTC'de çalıştı (push'tan ~2,5 saat sonra; GitHub gecikmesi). İlk çalışmalarda açık soru yoktu.
 - Ocakta yapılacaklar:
   - Metaculus kredi başvurusu yeniden açılınca formdan başvur.
