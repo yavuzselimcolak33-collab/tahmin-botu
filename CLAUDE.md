@@ -30,6 +30,16 @@ Kaynak: github.com/Metaculus/metac-bot-template (Fall 2026 sürümü, 1 Aralık 
   - GPT-6.2 Sol: varsayılanı "medium". Bizim `reasoning_effort="high"` ayarımız işe yarıyor (akıl yürütme token'ları göründü).
 - 2 Aralık 2026: Metaculus bot anahtarı `.env`'ye kaydedildi ve doğrulandı (bot-testing-area'dan okuma çalıştı).
 
+## Yayın (2 Aralık 2026)
+- Depo: https://github.com/yavuzselimcolak33-collab/tahmin-botu (public, `main` dalı). `gh` girişi kullanıcının hesabıyla yapıldı (`workflow` izni var).
+- Secrets: `METACULUS_TOKEN`, `OPENROUTER_API_KEY`. AskNews henüz yok.
+- Test Bot çalışması: 3 soruya bot-testing-area'da tahmin gönderildi, 0 hata. 4 tahminle gerçek maliyet soru başına ~0,07$ (OpenRouter `usage` alanından ölçüldü; litellm tahmini bunun yaklaşık 2 katı).
+- OpenRouter: 10$ bakiye, anahtar limiti 15$. MiniBench'te ayda ~9$ harcanması bekleniyor; bakiye ocak başı civarında bitebilir.
+- Ocakta yapılacaklar:
+  - Metaculus kredi başvurusu yeniden açılınca formdan başvur.
+  - Bahar 2027 sezonu için `run_bot_on_tournament.yaml`'daki `--mode minibench` kısmını kaldır.
+- `kurulum.py github --onayli --test evet`: kullanıcı onayı sohbette alındığında etkileşimsiz yayın için.
+
 ## Kesin kurallar
 - Canlı turnuva sorularına bakıp botu onlara göre ayarlama. `--dry-run`'ı canlı turnuvaya açma.
 - `skip_previously_forecasted_questions=True` kalmalı: bot turnuvasında her soruya tek tahmin verilir.
