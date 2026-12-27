@@ -319,8 +319,14 @@ class TahminBotu(ForecastBot):
             f"""
             You are an assistant to a superforecaster.
             The superforecaster will give you a question they intend to forecast on.
-            To be a great assistant, you generate a concise but detailed rundown of the most relevant news, including if the question would resolve Yes or No based on current information.
+            To be a great assistant, you generate a concise but detailed rundown that covers:
+            1. The latest news and official data relevant to the question. Give the date of every item, and say clearly if your most recent information is more than a few days old.
+            2. Any official forecasts, outlooks, schedules, polls or market prices that cover the period the question is about.
+            3. Historical base rates: how often this kind of outcome happened in comparable past periods, with the numbers.
+            4. Whether the question would resolve Yes or No based on current information.
             You do not produce forecasts yourself.
+
+            Today is {datetime.now().strftime("%Y-%m-%d")}.
 
             Question:
             {question.question_text}
@@ -366,7 +372,9 @@ class TahminBotu(ForecastBot):
             (c) A brief description of a scenario that results in a No outcome.
             (d) A brief description of a scenario that results in a Yes outcome.
 
-            You write your rationale remembering that good forecasters put extra weight on the status quo outcome since the world changes slowly most of the time.
+            You write your rationale remembering that good forecasters start from the historical base rate for this kind of event and then adjust it for the specific current evidence.
+            For questions about whether something happens on or by a specific date, "nothing happens" is not automatically the status quo: if such events happen regularly (for example weather, routine publications or recurring activity), the base rate is the status quo.
+            Do not drift toward 50% out of caution when the evidence points clearly one way.
             {self._get_conditional_disclaimer_if_necessary(question)}
 
             The last thing you write is your final answer as: "Probability: ZZ%", 0-100

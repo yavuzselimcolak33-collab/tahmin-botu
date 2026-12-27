@@ -14,6 +14,12 @@ Kaynak: github.com/Metaculus/metac-bot-template (Fall 2026 sürümü, 1 Aralık 
 - `_siradaki_tahminci`: Tahminler iki model arasında sırayla dağıtılır. Birleştirmeyi kütüphane yapar (ikili sorularda medyan).
 - `_cok_kaynakli_arastirma`: AskNews ve Perplexity paralel çalışır. Hata veren kaynak atlanır.
 - Komut satırı seçenekleri: `--mode minibench`, `--dry-run` (yalnızca test_questions), `--max-questions` (yalnızca test_questions).
+- 27 Aralık 2026 istem değişiklikleri (kullanıcı onayladı). Dayanak yalnızca sonuçlanmış sorular: 14 Aralık MiniBench turundaki 24 ikili soru.
+  - O turda bot hep %18–64 arasında kaldı. Brier skoru 0,269'du, yani hep %50 demekten (0,25) kötü.
+  - `_get_research_prompt`: araştırmacıdan tarihli son veriler, resmi tahminler/takvimler ve geçmiş oranlar isteniyor; isteme bugünün tarihi eklendi.
+  - İkili istem: "mevcut duruma fazla ağırlık ver" cümlesi yerine "geçmiş orandan başla, güncel kanıtla düzelt; belli bir güne bağlı düzenli olaylarda geçmiş oran mevcut durumdur; kanıt netse %50'ye kaçma" yazıldı.
+  - Sayısal ve çok seçenekli istemler değişmedi.
+  - Etkisini birkaç turda ölç.
 - İş akışlarına `ASKNEWS_API_KEY` eklendi. Metaculus Cup zamanlaması kapatıldı. Test Bot iş akışı 3 soruyla sınırlı.
 
 ## Kurulum araçları
